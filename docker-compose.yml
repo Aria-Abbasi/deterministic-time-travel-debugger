@@ -1,0 +1,22 @@
+services:
+  viewer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DTT_TRACE_DIR: /data/traces
+      DTT_LOG_LEVEL: INFO
+    ports:
+      - "127.0.0.1:8040:8040"
+    volumes:
+      - traces:/data/traces
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8040/health', timeout=2)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  traces:

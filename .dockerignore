@@ -1,0 +1,11 @@
+.git
+.venv
+node_modules
+dist
+build
+__pycache__
+.pytest_cache
+.ruff_cache
+traces
+*.dtt.gz
+.env
